@@ -16,9 +16,14 @@
           "date": "2026-10-01T12:00:00.000Z",
           "qty": 45.915242,
           "price": 4.355852
+        },
+        {
+          "date": "2026-12-06T18:53:00.000Z",
+          "qty": 330,
+          "price": 3.030303
         }
       ],
-      "qty": 45.915242,
+      "qty": 375.915242,
       "note": "sběratelské karty a předměty na blockchainu",
       "group": "crypto"
     },
