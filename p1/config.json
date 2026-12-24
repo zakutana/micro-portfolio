@@ -73,9 +73,15 @@
           "date": "2026-10-15T14:10:00.000Z",
           "qty": 4.691136,
           "price": 21.316798
+        },
+        {
+          "date": "2026-12-24T14:10:00.000Z",
+          "qty": 37.792895,
+          "price": 13.23,
+          "gift": "vanoce-2026"
         }
       ],
-      "qty": 12.605735,
+      "qty": 50.39863,
       "note": "kryptoměna rychlé blockchainové sítě",
       "group": "crypto"
     },
