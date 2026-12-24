@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const version = Date.now().toString(36);
-for (const dir of fs.readdirSync(root).filter((d) => /^p\d+$/.test(d))) {
+for (const dir of fs.readdirSync(root).filter((d) => /^(p\d+|test)$/.test(d))) {
   let file = path.join(root, dir, "index.html");
   // a page that is switched off (tools/pages.mjs) is blank: the real one is kept in tools/paused/
   if (fs.readFileSync(file, "utf8").includes("micro-portfolio:paused")) file = path.join(root, "tools", "paused", `${dir}.index.html`);

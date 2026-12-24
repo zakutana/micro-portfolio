@@ -5343,3 +5343,211 @@ body.has-lightbox {
   line-height: 1;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
+
+/* ---------- Christmas present (the same in every theme) ---------- */
+
+:root.xmas-open,
+:root.xmas-open body {
+  overflow: hidden;
+}
+
+.xmas {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  overflow: auto;
+  padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 50% 30%, #1f4a7a, #0a1a35 75%);
+  color: #fff;
+  text-align: center;
+}
+
+.xmas-card {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  width: 100%;
+  max-width: 380px;
+}
+
+.xmas-title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: min(2rem, 8vw);
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.xmas-hint {
+  margin: 0 0 18px;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+.xmas-box {
+  display: block;
+  width: min(220px, 62vw);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+  animation: xmas-shake 2.4s ease-in-out infinite;
+}
+
+.xmas-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.xmas-box:focus-visible,
+.xmas-go:focus-visible {
+  outline: 3px solid #ffd24a;
+  outline-offset: 6px;
+}
+
+.xmas-box[hidden],
+.xmas-reveal[hidden] {
+  display: none;
+}
+
+.xmas-lid {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.xmas.is-open .xmas-box {
+  animation: none;
+}
+
+.xmas.is-open .xmas-lid {
+  transform: translate(-22px, -48px) rotate(-30deg);
+}
+
+.xmas-reveal {
+  animation: xmas-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.xmas-logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 40px rgba(255, 210, 74, 0.8);
+}
+
+.xmas-amount {
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-size: min(3.4rem, 14vw);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffd24a;
+}
+
+.xmas-what {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.xmas-go {
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd24a;
+  color: #3a2500;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.xmas-trees {
+  margin-top: 26px;
+  font-size: 2.4rem;
+  letter-spacing: 14px;
+  padding-left: 14px;
+}
+
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-snow i {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  animation: xmas-snow var(--t) linear var(--d) infinite;
+}
+
+.xmas > .confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas > .confetti.is-burst i {
+  top: 45%;
+}
+
+@keyframes xmas-snow {
+  to {
+    transform: translate3d(var(--sway), 105vh, 0);
+  }
+}
+
+@keyframes xmas-shake {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  66% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  72% {
+    transform: rotate(6deg) scale(1.04);
+  }
+  78% {
+    transform: rotate(-4deg) scale(1.04);
+  }
+  84% {
+    transform: rotate(3deg) scale(1.02);
+  }
+}
+
+@keyframes xmas-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-box,
+  .xmas-reveal,
+  .xmas-snow i,
+  .xmas > .confetti i {
+    animation: none;
+  }
+}

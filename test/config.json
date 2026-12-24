@@ -1,0 +1,206 @@
+{
+  "startDate": "2026-10-01",
+  "holdings": [
+    {
+      "name": "Collector Crypt",
+      "symbol": "CARDS",
+      "logo": "../assets/logos/cards.png",
+      "url": "https://collectorcrypt.com",
+      "source": {
+        "type": "coingecko",
+        "id": "collector-crypt"
+      },
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 45.915242,
+          "price": 4.355852
+        },
+        {
+          "date": "2026-12-06T18:53:00.000Z",
+          "qty": 330,
+          "price": 3.030303
+        }
+      ],
+      "qty": 375.915242,
+      "note": "sběratelské karty a předměty na blockchainu",
+      "group": "crypto"
+    },
+    {
+      "name": "RoboStrategy",
+      "symbol": "BOT",
+      "logo": "../assets/logos/bot.png",
+      "url": "https://robostrategy.co",
+      "source": {
+        "type": "dexscreener",
+        "chain": "solana",
+        "address": "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T"
+      },
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 0.345166,
+          "price": 579.431558
+        },
+        {
+          "date": "2026-10-15T14:10:00.000Z",
+          "qty": 0.186104,
+          "price": 537.33344
+        }
+      ],
+      "qty": 0.53127,
+      "sharesOutstanding": 24400000,
+      "note": "fond na roboty a umělou inteligenci",
+      "group": "stocks"
+    },
+    {
+      "name": "Sui",
+      "symbol": "SUI",
+      "logo": "../assets/logos/sui.png",
+      "url": "https://sui.io",
+      "source": {
+        "type": "coingecko",
+        "id": "sui"
+      },
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 7.914599,
+          "price": 25.269759
+        },
+        {
+          "date": "2026-10-15T14:10:00.000Z",
+          "qty": 4.691136,
+          "price": 21.316798
+        },
+        {
+          "date": "2026-12-24T14:07:00.000Z",
+          "qty": 37.76435,
+          "price": 13.24,
+          "gift": "vanoce-2026"
+        }
+      ],
+      "qty": 50.370085,
+      "note": "kryptoměna rychlé blockchainové sítě",
+      "group": "crypto"
+    },
+    {
+      "name": "COTI",
+      "symbol": "COTI",
+      "logo": "../assets/logos/coti.png",
+      "url": "https://coti.io",
+      "source": {
+        "type": "coingecko",
+        "id": "coti"
+      },
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 1730.63078,
+          "price": 0.288912
+        }
+      ],
+      "qty": 1730.63078,
+      "note": "kryptoměna, která chrání soukromí dat na blockchainu",
+      "group": "crypto"
+    },
+    {
+      "name": "Tesla",
+      "symbol": "TSLA",
+      "logo": "../assets/logos/tesla.png",
+      "url": "https://www.tesla.com",
+      "qty": 0.075066,
+      "source": {
+        "type": "dexscreener",
+        "chain": "solana",
+        "address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+      },
+      "sharesOutstanding": 3237000000,
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 0.012867,
+          "price": 7771.750116
+        },
+        {
+          "date": "2026-10-16T13:47:00.000Z",
+          "qty": 0.062199,
+          "price": 8038.70816
+        }
+      ],
+      "note": "elektromobily, energie a roboty",
+      "group": "stocks"
+    },
+    {
+      "name": "SpaceX",
+      "symbol": "SPCX",
+      "logo": "../assets/logos/spacex.png",
+      "url": "https://www.spacex.com",
+      "qty": 0.030617,
+      "source": {
+        "type": "dexscreener",
+        "chain": "solana",
+        "address": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8"
+      },
+      "sharesOutstanding": 13570000000,
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 0.030617,
+          "price": 3266.173942
+        }
+      ],
+      "note": "firma zaměřená na vesmír: rakety a internet Starlink",
+      "group": "stocks"
+    },
+    {
+      "name": "Nasdaq 100",
+      "symbol": "QQQx",
+      "logo": "../assets/logos/discover/nasdaq.png",
+      "url": "https://www.nasdaq.com",
+      "qty": 0.015923,
+      "source": {
+        "type": "dexscreener",
+        "chain": "solana",
+        "address": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ"
+      },
+      "lots": [
+        {
+          "date": "2026-10-15T14:10:00.000Z",
+          "qty": 0.015923,
+          "price": 15700.6528
+        }
+      ],
+      "note": "100 největších technologických firem USA",
+      "group": "stocks"
+    },
+    {
+      "name": "Cymetica",
+      "symbol": "ET10",
+      "note": "spící AI gigant, zatím se neobchoduje",
+      "logo": "../assets/logos/cymetica.jpg",
+      "url": "https://cymetica.com/",
+      "qty": 102304.147465,
+      "source": {
+        "type": "fixed",
+        "priceCzk": 0.0217
+      },
+      "lots": [
+        {
+          "date": "2026-10-01T12:00:00.000Z",
+          "qty": 100000,
+          "price": 0.0217
+        },
+        {
+          "date": "2026-10-15T14:10:00.000Z",
+          "qty": 2304.147465,
+          "price": 0.0217
+        }
+      ],
+      "notTraded": true,
+      "group": "crypto",
+      "sharesOutstanding": 1000000000
+    }
+  ],
+  "giftAlways": true
+}

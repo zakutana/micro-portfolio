@@ -652,11 +652,12 @@
       .map(([, items], i) => ({ date: items[0].date, items, no: i }))
       .reverse() // newest on top, genesis at the bottom
       .forEach(({ date, items, no }) => {
+        const isGift = items.some((l) => l.gift);
         const li = el("li", `block${no === 0 ? " is-genesis" : ""}`);
         const head = el("div", "block-head");
         head.append(
           el("span", "block-no", `Blok #${no}`),
-          el("span", "block-tag", no === 0 ? "Genesis" : "Dokoupeno"),
+          el("span", "block-tag", no === 0 ? "Genesis" : isGift ? "Dárek \u{1F381}" : "Dokoupeno"),
           el("span", "block-date", formatDate(date)),
         );
         const lines = el("ul", "block-lines");
@@ -676,7 +677,7 @@
           lines.append(line);
         }
         const total = el("div", "block-total");
-        total.append(el("span", "", no === 0 ? "Startovní hodnota" : "Dokoupeno za"), el("strong", "", formatCzk(sum)));
+        total.append(el("span", "", no === 0 ? "Startovní hodnota" : isGift ? "Dárek za" : "Dokoupeno za"), el("strong", "", formatCzk(sum)));
         li.append(head, lines, total);
         list.append(li);
       });
@@ -2116,6 +2117,106 @@
     showLock(openContent);
   }
 
+  /* ---------- Christmas present: a purchase marked "gift" in config.json is first handed over as a wrapped box ---------- */
+
+  const XMAS_GIFT_SVG =
+    '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="20" y="55" width="80" height="55" rx="5" fill="#d9263e" stroke="#7a0f20" stroke-width="3"/>' +
+    '<rect x="52" y="55" width="16" height="55" fill="#ffd24a" stroke="#a37a12" stroke-width="2"/>' +
+    '<g class="xmas-lid"><rect x="13" y="39" width="94" height="20" rx="5" fill="#f0405a" stroke="#7a0f20" stroke-width="3"/>' +
+    '<rect x="52" y="39" width="16" height="20" fill="#ffd24a" stroke="#a37a12" stroke-width="2"/>' +
+    '<path d="M60 39 C45 12 22 20 34 33 C39 39 52 39 60 39 Z M60 39 C75 12 98 20 86 33 C81 39 68 39 60 39 Z" fill="#ffd24a" stroke="#a37a12" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="60" cy="38" r="6" fill="#ffe48a" stroke="#a37a12" stroke-width="2"/></g>' +
+    "</svg>";
+
+  /* The newest purchase marked "gift": { holding, lot }. The amount shown is what was paid for that lot. */
+  function findGift() {
+    let found = null;
+    for (const h of holdings) {
+      for (const lot of Array.isArray(h.lots) ? h.lots : []) {
+        if (typeof lot.gift !== "string" || !(lot.qty > 0 && lot.price > 0)) continue;
+        if (!found || lot.date > found.lot.date) found = { holding: h, lot };
+      }
+    }
+    return found;
+  }
+
+  function snowLayer(count) {
+    const layer = el("div", "xmas-snow");
+    layer.setAttribute("aria-hidden", "true");
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < count; i += 1) {
+      const flake = document.createElement("i");
+      flake.style.setProperty("--x", `${rnd(0, 100).toFixed(1)}%`);
+      flake.style.setProperty("--s", `${rnd(4, 9).toFixed(1)}px`);
+      flake.style.setProperty("--sway", `${Math.round(rnd(-50, 50))}px`);
+      flake.style.setProperty("--t", `${rnd(7, 14).toFixed(1)}s`);
+      flake.style.setProperty("--d", `-${rnd(0, 14).toFixed(1)}s`);
+      layer.append(flake);
+    }
+    return layer;
+  }
+
+  /* Shown once per phone (every time on the test page: "giftAlways" in its config). */
+  function showGift() {
+    const gift = findGift();
+    if (!gift) return;
+    const key = `gift:${gift.lot.gift}`;
+    if (!cfg.giftAlways && store.get(key)) return;
+
+    const { holding, lot } = gift;
+    const screen = el("div", "xmas");
+    screen.setAttribute("role", "dialog");
+    screen.setAttribute("aria-modal", "true");
+    screen.setAttribute("aria-label", "Vánoční dárek");
+
+    const card = el("div", "xmas-card");
+    const title = el("h2", "xmas-title", ownerName ? `Veselé Vánoce, ${ownerName}!` : "Veselé Vánoce!");
+    const hint = el("p", "xmas-hint", "Pod stromečkem pro tebe něco leží. Klikni na dárek.");
+    const box = el("button", "xmas-box");
+    box.type = "button";
+    box.setAttribute("aria-label", "Rozbalit dárek");
+    box.innerHTML = XMAS_GIFT_SVG;
+    const trees = el("div", "xmas-trees", "\u{1F384}\u{1F384}\u{1F384}");
+    trees.setAttribute("aria-hidden", "true");
+
+    const reveal = el("div", "xmas-reveal");
+    reveal.setAttribute("aria-live", "polite");
+    reveal.hidden = true;
+    const amount = el("p", "xmas-amount", formatCzk(Math.round(lot.qty * lot.price)));
+    const what = el("p", "xmas-what", `v ${holding.symbol}`);
+    const detail = el("p", "xmas-hint", `${formatQty(lot.qty)} ${holding.symbol} přibylo do tvého portfolia.`);
+    const go = el("button", "xmas-go", "Podívat se do portfolia");
+    go.type = "button";
+    reveal.append(logoImg(holding.logo, "xmas-logo"), amount, what, detail, go);
+
+    card.append(title, hint, box, reveal, trees);
+    screen.append(snowLayer(50), card);
+    document.body.append(screen);
+    $("app").inert = true;
+    root.classList.add("xmas-open");
+
+    box.addEventListener("click", () => {
+      if (screen.classList.contains("is-open")) return;
+      store.set(key, "1");
+      screen.classList.add("is-open");
+      const burst = confettiLayer(60, true);
+      burst.classList.remove("fest-only"); // Christmas in every theme
+      screen.append(burst);
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => {
+        hint.hidden = true;
+        box.hidden = true;
+        reveal.hidden = false;
+      }, calm ? 0 : 750);
+    });
+    go.addEventListener("click", () => {
+      screen.remove();
+      $("app").inert = false;
+      root.classList.remove("xmas-open");
+    });
+  }
+
   async function openContent() {
     showOwner();
     holdings = (Array.isArray(cfg.holdings) ? cfg.holdings : []).filter((h) => h && h.source && position(h).qty > 0);
@@ -2133,6 +2234,7 @@
     buildGuide();
     buildTabs();
     buildDiscover();
+    showGift();
 
     let lastRun = 0;
     const refresh = async () => {
